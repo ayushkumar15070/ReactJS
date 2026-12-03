@@ -1,0 +1,11 @@
+.black, .blue{
+    color: white;
+}
+
+.blue{
+    background-color: blue;
+}
+
+.black {
+    background-color: black;
+}

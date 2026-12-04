@@ -54,12 +54,44 @@ function Myanotherform(){
 }
 
 
+
+// React submit form
+
+function Myonemoreform(){
+  const [anothername, setAnothername] = useState("")
+
+  const handleanotherchange = (e) =>{
+    setAnothername(e.target.value)
+  } 
+
+  const handlesubmit = (e) => {
+    e.preventDefault();
+    alert(anothername)
+  }
+
+  return(
+    <>
+
+    <form onSubmit={handlesubmit}>
+      <label>Enter your name: 
+        <input type="text" value={anothername} onChange={handleanotherchange} />
+      </label>
+      <input type="submit" />
+      <p>You wrote this thing: {anothername}</p>
+    </form>
+    </>
+  )
+}
+
+
+
 const App = () => {
   return (
     <div>
       <Football/>
       <Myform/>
       <Myanotherform />
+      <Myonemoreform />
 
       
     </div>

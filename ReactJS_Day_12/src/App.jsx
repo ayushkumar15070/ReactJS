@@ -55,12 +55,70 @@ function Anotherform(){
   )
 }
 
+function Checkbox(){
+  const [inputs, setinputs] = useState({});
+
+  const handlethechange = (e) => {
+    const target = e.target;
+    const value = target.type === 'checkbox' ? target.checked : target.value;
+
+    const name = target.name;
+
+    setinputs(values => ({...values, [name]:value}));
+  }
+
+  const handlethesubmit = (event) => {
+    let fillings = '';
+    if (inputs.tomato) fillings += 'tomato';
+    if (inputs.onion) {
+      if (inputs.tomato) fillings += 'and';
+      fillings += 'onion';
+    }
+    if (fillings == '') fillings = 'no fillings';
+    alert(`${inputs.firstname} wants a burger with ${fillings}`);
+    event.preventDefault();
+
+  };
+
+  return (
+    <form onSubmit={handlethesubmit}>
+      <label>My name is:
+      <input 
+        type="text" 
+        name="firstname" 
+        value={inputs.firstname} 
+        onChange={handlethechange}
+      />
+      </label>
+
+      <p>I want a burger with:</p>
+      <label>Tomato:
+      <input 
+        type="checkbox" 
+        name="tomato" 
+        checked={inputs.tomato} 
+        onChange={handlethechange}
+      />
+      </label>
+      <label>Onion:
+        <input 
+          type="checkbox" 
+          name="onion" 
+          checked={inputs.onion} 
+          onChange={handlethechange}
+        />
+      </label>
+      <button type="submit">Submit</button>
+    </form>
+  )
+}
 const App = () => {
   return (
     <div>
         <h1>Hello</h1>
         <Myform />
         <Anotherform />
+        <Checkbox />
     </div>
   )
 }

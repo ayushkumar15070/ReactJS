@@ -112,6 +112,54 @@ function Checkbox(){
     </form>
   )
 }
+
+
+function Radio(){
+  const [selectedFruit, setSelectedFruit] = useState("banana");
+
+  const handletheanotherchange = (event) => {
+    setSelectedFruit(event.target.value);
+  };
+
+  const handlethesubmition = (event) => {
+    alert(`Your favorite fruit is: ${selectedFruit}`);
+    event.preventDefault();
+  };
+
+  return (
+    <form onSubmit={handlethesubmition}>
+      <p>Select your favorite fruit: </p>
+      <label>
+        <input type="radio" 
+        name="fruit"
+        value="apple"
+        checked = {selectedFruit === 'apple'}
+        onChange={handletheanotherchange} />
+        Apple
+      </label>
+      <br />
+      <label>
+        <input type="radio"
+        name="fruit"
+        value="banana"
+        checked = {selectedFruit === 'banana'}
+        onChange={handletheanotherchange} />
+        Banana
+      </label>
+      <br />
+      <label>
+        <input type="radio"
+        name="fruit"
+        value="cherry"
+        checked = {selectedFruit === "cherry"}
+        onChange={handletheanotherchange}
+        /> Charry
+      </label>
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+  )
+}
 const App = () => {
   return (
     <div>
@@ -119,6 +167,7 @@ const App = () => {
         <Myform />
         <Anotherform />
         <Checkbox />
+        <Radio />
     </div>
   )
 }
